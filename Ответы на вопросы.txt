@@ -1,0 +1,194 @@
+1. Существует три фазы распространения событий:
+ - Фаза захвата (событие движется от корневого элемента(window) к целевому элементу)ю Происходит сверху вниз по DOM-дереву.
+ - Фаза цели (событие достигает целевого элемента)
+ - Фаза всплытия (событие движется от целевого элемента обратно к корню). Происходит снизу вверх по DOM-дереву.
+
+ Практическое применение:
+  - Предотвращение поведения по умолчанию event.preventDefault()
+
+2. Promise - это объект, который предоставляет результат асинхронной операции, которая может завершится успешно или с ошибкой
+
+Состояния: pending, fulfilled, rejected. Promise может переходить только из pending в fulfilled и rejected, но не наоборот
+
+Другие способы обработки асинхронного кода:
+- Async /Await
+
+async function fetchData() {
+    try {
+        const response = await fetch('/api/data');
+        const data = await response.json();
+        console.log("Данные:", data);
+        return data;
+    } catch (error) {
+        console.error("Ошибка:", error);
+    }
+}
+
+Event loop - механизм координирующий выполнение кода и событий.
+console.log('1. Синхронный код');
+
+setTimeout(() => {
+    console.log('4. Макрозадача (setTimeout)');
+}, 0);
+
+Promise.resolve()
+    .then(() => console.log('3. Микрозадача (Promise)'));
+
+console.log('2. Синхронный код продолжается');
+
+Вывод: 1. Синхронный код
+2. Синхронный код продолжается
+3. Микрозадача (Promise)
+4. Макрозадача (setTimeout)
+
+3. Объектно-ориентированное программирование - программа организована как набор обьектов
+Ключевые принципы: 
+- Инкапсуляция - контролирует доступ к данным
+class BankAccount {
+    #balance = 0; // Приватное поле
+
+    constructor(initialBalance) {
+        this.#balance = initialBalance;
+    }
+
+    // Публичные методы для контролируемого доступа
+    deposit(amount) {
+        if (amount > 0) {
+            this.#balance += amount;
+        }
+    }
+
+    withdraw(amount) {
+        if (amount > 0 && amount <= this.#balance) {
+            this.#balance -= amount;
+            return amount;
+        }
+        return 0;
+    }
+
+    getBalance() {
+        return this.#balance;
+    }
+}
+- Наследование - создание новых классов на основе существующих с возможностью расширения
+class Animal {
+    constructor(name) {
+        this.name = name;
+    }
+
+    speak() {
+        console.log(`${this.name} издает звук`);
+    }
+
+    eat() {
+        console.log(`${this.name} ест`);
+    }
+}
+
+class Dog extends Animal {
+    constructor(name, breed) {
+        super(name); // Вызов конструктора родителя
+        this.breed = breed;
+    }
+
+    // Переопределение метода
+    speak() {
+        console.log(`${this.name} лает: Гав-гав!`);
+    }
+
+    // Новый метод
+    fetch() {
+        console.log(`${this.name} приносит палку`);
+    }
+}
+- Полиморфизм - объекты с одинаковой спецификацией могут иметь различную реализацию
+class Shape {
+    area() {
+        return 0;
+    }
+}
+
+class Circle extends Shape {
+    constructor(radius) {
+        super();
+        this.radius = radius;
+    }
+
+    area() {
+        return Math.PI * this.radius ** 2;
+    }
+}
+
+class Rectangle extends Shape {
+    constructor(width, height) {
+        super();
+        this.width = width;
+        this.height = height;
+    }
+
+    area() {
+        return this.width * this.height;
+    }
+}
+- Абстракция - сокрытие сложной реализации и предоставление простого интерфейса
+class CoffeeMachine {
+    constructor() {
+        this.waterTemperature = 20;
+        this.coffeeAmount = 0;
+    }
+
+    // Внутренние приватные методы
+    #heatWater() {
+        console.log("Нагрев воды...");
+        this.waterTemperature = 95;
+    }
+
+    #grindCoffee() {
+        console.log("Помол кофе...");
+        this.coffeeAmount = 30;
+    }
+
+    #brewCoffee() {
+        console.log("Приготовление кофе...");
+        return "Готовый кофе";
+    }
+
+    // Простой публичный интерфейс
+    makeCoffee() {
+        this.#grindCoffee();
+        this.#heatWater();
+        return this.#brewCoffee();
+    }
+}
+
+JS использует прототипное наследование, классы ES6+ (синтаксический сахар), Приватные поля и методы, Геттеры и сеттеры, миксины для множественного наследования
+
+4.  Процесс обработки URL в браузере:
+
+- Ввод URL в парсинг (разбор URL на компоненты: протокол, хост, порт, путь, параметры, хэш)
+- Проверка HSTS (HTTP Strict Transport Security)
+- Разрешение доменного имени DNS (кэш браузера => кэш ОС => Роутер => DNS сервер провайдера)
+- Установка TCP соединения
+- TLS handshake 
+- HTTP запрос
+- Обработка на сервере
+- Получение и обработка ответа
+- Парсинг HTML и построение DOM 
+- Загрузка дополнительных ресурсов
+- Построение CSS и Render Tree
+- Выполнение JavaScript
+
+Ускорение процесса: 
+- Кеширование
+- CDN (Content Delivery Network)
+- HTTP/2 и HTTP/3
+- Предварительные соединения
+- Оптимизация ресурсов
+
+Проблемы безопасности и междоменного взаимодействия:
+- CORS (Cross-Origin Resource Sharing)
+- CSRF (Cross-Site Request Forgery)
+- XSS (Cross-Site Scripting)
+- Mixed Content
+- Same-Origin Policy
+- Cookie ограничения
